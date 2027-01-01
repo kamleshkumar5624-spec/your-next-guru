@@ -4,579 +4,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#536bd2">
 <title>Your Next Guru</title>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:#30415e;
-  background:linear-gradient(145deg,#dcecff,#e9e4f9,#ffeadf);
-  padding:22px 16px;
-}
-
-.container{width:100%;max-width:480px;margin:auto}
-.screen{display:none;animation:appear .3s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;min-height:100vh;color:#30415e;background:radial-gradient(circle at 5% 5%,#e5d7ff,transparent 35%),radial-gradient(circle at 95% 85%,#c5f5f5,transparent 35%),linear-gradient(145deg,#dcecff,#e9e4f9,#ffeadf);padding:18px 14px 95px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{max-width:520px;margin:auto}
+.screen{display:none;animation:appear .25s ease}
 .screen.active{display:block}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.welcome{text-align:center;padding:48px 10px 35px}
-.welcome h1{
-  font-size:32px;font-weight:900;line-height:1.3;
-  letter-spacing:-1px;
-  background:linear-gradient(100deg,#4169c8,#7958b9,#db7c87);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.welcome p{
-  margin-top:12px;font-size:12px;letter-spacing:2px;color:#71809a;
-}
-
-.heading{text-align:center;font-size:22px;margin-top:8px}
-.subheading{text-align:center;font-size:13px;color:#71809a;margin:9px 0 22px}
-
-.card{
-  display:flex;align-items:center;gap:13px;width:100%;min-height:84px;
-  margin:12px auto;padding:13px 15px;border:1px solid #ffffffd0;
-  border-radius:20px;background:#ffffff80;backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);box-shadow:0 8px 22px #52658a20;
-  color:#30415e;text-align:left;cursor:pointer;
-}
-.card:active,.feature:active,.profile:active{transform:scale(.98)}
-
-.iconbox{
-  width:52px;height:52px;flex-shrink:0;border-radius:16px;
-  display:grid;place-items:center;font-size:27px;
-}
-.student .iconbox{background:linear-gradient(145deg,#c8e7ff,#a9c9ff)}
-.teacher .iconbox{background:linear-gradient(145deg,#c6f0e3,#a9dfd0)}
-.cardtext{flex:1}
-.card h3{font-size:15px;margin-bottom:5px}
-.card p{font-size:11px;color:#77849a}
-.arrow{font-size:23px;color:#7585a2}
-
-.form-card{
-  padding:24px 20px;border:1px solid #ffffffd9;border-radius:24px;
-  background:#ffffff88;backdrop-filter:blur(18px);
-  box-shadow:0 10px 30px #52658a20;
-}
-.form-card h2{text-align:center;font-size:23px;margin-bottom:8px}
-.form-card .intro{text-align:center;color:#71809a;font-size:12px;margin-bottom:23px}
-
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.glass{background:#ffffff9c;border:1px solid #ffffffdf;backdrop-filter:blur(18px);box-shadow:0 10px 28px #52658a20;border-radius:23px}
+.welcome{text-align:center;padding:42px 15px 24px}
+.robot{width:142px;height:142px;margin:0 auto 18px;border-radius:38px;display:grid;place-items:center;font-size:82px;background:linear-gradient(145deg,#d7e8ff,#fff,#fce1ff);box-shadow:0 15px 30px #536bd230}
+h1{font-size:29px;line-height:1.2;color:#536bc2}
+.welcome p{margin:10px 0;color:#7885a0;font-size:12px;letter-spacing:2px}
+.heading{text-align:center;font-size:21px;margin:14px 0 8px}
+.sub{text-align:center;font-size:12px;color:#7885a0;margin-bottom:18px}
+.primary{width:100%;padding:15px;border:0;border-radius:15px;color:white;font-weight:bold;background:linear-gradient(100deg,#5578d9,#8763c6);box-shadow:0 7px 18px #6578c440}
+.secondary{padding:11px 14px;border-radius:13px;border:1px solid #ffffff;background:#ffffff90;color:#53658c}
+.back{padding:9px 13px;border:1px solid #ffffff;border-radius:12px;background:#ffffff85;color:#53658c}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 18px}
+.top strong{font-size:16px}
+.card{display:flex;align-items:center;gap:13px;width:100%;min-height:82px;margin:12px 0;padding:14px;border:1px solid #ffffffd9;border-radius:20px;background:#ffffff9c;box-shadow:0 8px 22px #52658a18;color:#30415e;text-align:left}
+.iconbox{width:50px;height:50px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#d6eaff,#cfc5f5)}
+.cardtext{flex:1}.card h3{font-size:15px;margin-bottom:5px}.card p{font-size:11px;color:#77849a}
+.form-card{padding:22px 18px;border:1px solid white;border-radius:24px;background:#ffffffa0;box-shadow:0 10px 30px #52658a20}
+.form-card h2{text-align:center;font-size:22px;margin-bottom:8px}
+.intro{text-align:center;color:#71809a;font-size:12px;margin-bottom:20px}
 label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
-
-input,select{
-  width:100%;padding:13px;border:1px solid #dce2ef;border-radius:12px;
-  background:#ffffffc9;font-size:14px;outline:none;color:#30415e;
-}
-input:focus,select:focus{
-  border-color:#7188dc;box-shadow:0 0 0 3px #7188dc20;
-}
-
-.primary-btn{
-  width:100%;border:none;border-radius:13px;padding:15px;margin-top:22px;
-  font-size:15px;font-weight:bold;color:white;
-  background:linear-gradient(100deg,#5578d9,#8763c6);cursor:pointer;
-}
-.back-btn{
-  display:block;margin:18px auto 0;border:none;background:transparent;
-  color:#65769b;font-size:13px;cursor:pointer;padding:10px;
-}
-.footer{text-align:center;font-size:10px;color:#8290a6;margin-top:28px}
-.notice{font-size:11px;line-height:1.5;color:#71809a;margin-top:14px}
-
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce2ef;border-radius:12px;background:#ffffffd9;font-size:14px;outline:none;color:#30415e}
+input:focus,select:focus,textarea:focus{border-color:#7188dc;box-shadow:0 0 0 3px #7188dc20}
+.primary-btn{width:100%;border:0;border-radius:13px;padding:15px;margin-top:20px;font-size:15px;font-weight:bold;color:white;background:linear-gradient(100deg,#5578d9,#8763c6)}
+.back-btn{display:block;margin:15px auto 0;border:0;background:transparent;color:#65769b;font-size:13px;padding:10px}
+.notice{font-size:11px;line-height:1.5;color:#71809a;margin-top:13px}
 .section-title{font-size:16px;margin:22px 0 10px}
-.child-form{
-  padding:16px;margin-top:14px;border:1px solid #ffffffd9;
-  border-radius:18px;background:#ffffff75;
-}
+.child-form{padding:15px;margin-top:14px;border:1px solid white;border-radius:18px;background:#ffffff85}
 .child-form h3{font-size:15px;margin-bottom:12px;color:#526bc0}
-.child-form label:first-of-type{margin-top:8px}
-
-/* DASHBOARD */
-
-.dashboard-top{
-  padding:22px 18px;border-radius:23px;
-  background:linear-gradient(120deg,#5578d9,#8763c6);
-  color:white;box-shadow:0 10px 25px #52658a30;
-}
-.dashboard-top .small{font-size:12px;opacity:.85}
-.dashboard-top h2{font-size:23px;margin:8px 0}
-.dashboard-top p{font-size:12px;opacity:.9}
-
-.profile-section{margin-top:22px}
-.profile-section h3{font-size:16px;margin-bottom:12px}
-
-.profile-list{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
-}
-.profile{
-  min-width:0;padding:12px 5px;border:1px solid #ffffffd9;
-  border-radius:16px;background:#ffffff90;color:#30415e;
-  text-align:center;cursor:pointer;
-}
-.profile.selected{
-  border:2px solid #7188dc;background:#e6ebff;
-  box-shadow:0 5px 15px #7188dc25;
-}
-.profile-avatar{
-  width:42px;height:42px;border-radius:50%;margin:0 auto 8px;
-  display:grid;place-items:center;font-size:21px;
-  background:linear-gradient(145deg,#c8e7ff,#cfc3f5);
-}
-.profile strong{display:block;font-size:12px;overflow-wrap:anywhere}
-.profile small{display:block;font-size:10px;color:#71809a;margin-top:5px}
-
-.student-info{
-  margin-top:18px;padding:18px;border-radius:20px;
-  background:#ffffff85;border:1px solid #ffffffd9;
-}
-.student-info h3{font-size:19px;margin-bottom:7px}
-.student-info p{font-size:12px;color:#71809a;margin-top:5px}
-
-.feature-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
-  margin-top:15px;
-}
-.feature{
-  min-height:125px;padding:16px 12px;border:1px solid #ffffffd9;
-  border-radius:19px;background:#ffffff85;color:#30415e;
-  text-align:left;cursor:pointer;box-shadow:0 6px 18px #52658a12;
-}
-.feature-icon{font-size:27px;display:block;margin-bottom:12px}
-.feature strong{font-size:14px;display:block}
-.feature small{display:block;font-size:10px;color:#71809a;margin-top:6px;line-height:1.4}
-
-.message-icon{font-size:40px;text-align:center;margin-bottom:15px}
-.empty-note{font-size:12px;color:#71809a;text-align:center;margin-top:12px}
-
-@media(max-width:360px){
-  body{padding:14px 10px}
-  .profile-list{gap:6px}
-  .profile{padding:10px 3px}
-  .profile strong{font-size:10px}
-}
+.dashboard-top{padding:20px;border-radius:23px;background:linear-gradient(120deg,#5578d9,#8763c6);color:white;box-shadow:0 10px 25px #52658a30}
+.dashboard-top small{opacity:.85}.dashboard-top h2{font-size:22px;margin:8px 0}.dashboard-top p{font-size:12px;opacity:.9}
+.profile-section{margin-top:20px}.profile-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.profile{min-width:0;padding:11px 4px;border:1px solid white;border-radius:16px;background:#ffffffa0;color:#30415e;text-align:center}
+.profile.selected{border:2px solid #7188dc;background:#e6ebff}
+.profile-avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,#c8e7ff,#cfc3f5)}
+.profile strong{display:block;font-size:11px;overflow-wrap:anywhere}.profile small{display:block;font-size:10px;color:#71809a;margin-top:5px}
+.student-info{margin-top:16px;padding:16px;border-radius:19px;background:#ffffffa0;border:1px solid white}
+.student-info h3{font-size:18px;margin:6px 0}.student-info p{font-size:12px;color:#71809a;margin-top:4px}
+.big-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big-card{min-height:175px;padding:17px 13px;border:1px solid #ffffffed;border-radius:23px;color:#30415e;text-align:left;box-shadow:0 12px 22px #52658a20;position:relative;overflow:hidden}
+.big-card:active,.feature:active,.card:active{transform:scale(.98)}
+.study-card{background:linear-gradient(145deg,#d9edff,#a9c9ff)}
+.skill-card{background:linear-gradient(145deg,#f2dcff,#d6c2ff)}
+.big-card .emoji{font-size:38px;display:block;margin-bottom:14px}
+.big-card strong{font-size:16px;display:block}.big-card small{display:block;margin-top:7px;line-height:1.4;color:#53658c}
+.aarav-card{width:100%;display:flex;align-items:center;gap:13px;padding:16px;margin-top:14px;border:1px solid white;border-radius:22px;background:linear-gradient(110deg,#d9f4ff,#e9ddff);color:#30415e;text-align:left;box-shadow:0 10px 22px #52658a20}
+.aarav-card .robot-mini{font-size:42px}.aarav-card div{flex:1}.aarav-card strong{font-size:17px}.aarav-card small{display:block;margin-top:5px;color:#667797}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.feature{min-height:115px;padding:14px 11px;border:1px solid white;border-radius:18px;background:#ffffffa0;color:#30415e;text-align:left}
+.feature span{font-size:27px;display:block;margin-bottom:10px}.feature strong{font-size:13px}.feature small{display:block;color:#71809a;font-size:10px;margin-top:5px;line-height:1.4}
+.listitem{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin:8px 0;border:1px solid white;border-radius:16px;background:#ffffffa0;color:#30415e;text-align:left}
+.listitem .li-icon{font-size:23px}.listitem div{flex:1}.listitem small{display:block;color:#71809a;font-size:11px;margin-top:4px}
+.panel{padding:16px;margin:12px 0}
+.chat{min-height:48vh;max-height:58vh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.bubble{padding:12px 14px;border-radius:16px;max-width:88%;background:white;color:#30415e;font-size:13px;line-height:1.5}
+.bubble.me{align-self:flex-end;background:#d9faff}
+.composer{display:flex;align-items:center;gap:6px;padding:8px;margin-top:10px}
+.composer input{flex:1;min-width:0;border:0;background:transparent;box-shadow:none}
+.round{width:40px;height:40px;flex-shrink:0;border:0;border-radius:50%;background:#7188dc;color:white;font-size:18px}
+.progress{height:9px;border-radius:20px;background:#dfe5f4;overflow:hidden;margin-top:12px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#22c9b3,#7188dc)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;display:none;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));background:#ffffffeb;border-top:1px solid #ffffff;backdrop-filter:blur(16px)}
+.bottom.show{display:flex}.navbtn{border:0;background:transparent;color:#75819b;font-size:10px;padding:5px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}.navbtn span{font-size:20px}.navbtn.active{color:#536bd2;font-weight:bold}
+.footer{text-align:center;font-size:10px;color:#8290a6;margin-top:25px}
+@media(max-width:360px){body{padding-left:10px;padding-right:10px}.big-card{padding:13px 10px}.big-card strong{font-size:14px}}
 </style>
 </head>
-
 <body>
 <main class="container">
 
-<!-- WELCOME SCREEN -->
 <section id="home" class="screen active">
-  <header class="welcome">
-    <h1>Welcome to<br>Your Next Guru</h1>
-    <p>LEARN • EXPLORE • CREATE</p>
-  </header>
-
-  <h2 class="heading">Choose Your Journey</h2>
-  <p class="subheading">How would you like to continue?</p>
-
-  <button class="card student" onclick="showScreen('student')">
-    <div class="iconbox">🎒</div>
-    <div class="cardtext">
-      <h3>Continue as Student</h3>
-      <p>Learn something amazing every day!</p>
-    </div>
-    <span class="arrow">›</span>
-  </button>
-
-  <button class="card teacher" onclick="showScreen('teacher')">
-    <div class="iconbox">👩‍🏫</div>
-    <div class="cardtext">
-      <h3>Continue as Teacher</h3>
-      <p>Make teaching smarter and easier!</p>
-    </div>
-    <span class="arrow">›</span>
-  </button>
-
-  <p class="footer">Your Learning Journey Starts Here ✨</p>
+ <header class="welcome">
+  <div class="robot">🤖</div>
+  <h1>Welcome to<br>Your Next Guru</h1>
+  <p>LEARN • EXPLORE • CREATE</p>
+ </header>
+ <div class="glass" style="padding:20px">
+  <h2 class="heading">Your Learning Journey</h2>
+  <p class="sub">A joyful place to learn, discover and create.</p>
+  <button class="primary" onclick="showScreen('roles')">Get Started →</button>
+ </div>
+ <p class="footer">Your Learning Journey Starts Here ✨</p>
 </section>
 
+<section id="roles" class="screen">
+ <div class="top"><button class="back" onclick="showScreen('home')">← Back</button><strong>Choose Your Role</strong></div>
+ <h2 class="heading">How would you like to continue?</h2>
+ <button class="card" onclick="showScreen('student')"><div class="iconbox">🎒</div><div class="cardtext"><h3>Continue as Student</h3><p>Learn something amazing every day!</p></div>›</button>
+ <button class="card" onclick="showScreen('teacher')"><div class="iconbox">👩‍🏫</div><div class="cardtext"><h3>Continue as Teacher</h3><p>Make teaching smarter and easier!</p></div>›</button>
+ <button class="card" onclick="showScreen('parent')"><div class="iconbox">👨‍👩‍👧</div><div class="cardtext"><h3>Parent Dashboard</h3><p>Support your child's learning.</p></div>›</button>
+</section>
 
-<!-- STUDENT REGISTRATION -->
 <section id="student" class="screen">
-  <div class="form-card">
-    <h2>Student Registration 🎒</h2>
-    <p class="intro">Let's begin your learning journey!</p>
-
-    <form id="studentForm" onsubmit="registerStudents(event)">
-
-      <label>Parent / Guardian Name</label>
-      <input id="parentName" type="text" placeholder="Enter parent name" required>
-
-      <label>Parent / Guardian Mobile Number</label>
-      <input id="parentMobile" type="tel" inputmode="numeric"
-        pattern="[0-9]{10}" maxlength="10"
-        placeholder="10-digit mobile number" required>
-
-      <label>Number of Students</label>
-      <select id="studentCount" onchange="renderChildForms()">
-        <option value="1">1 Student</option>
-        <option value="2">2 Students</option>
-        <option value="3">3 Students</option>
-      </select>
-
-      <h3 class="section-title">Student Details</h3>
-      <div id="childForms"></div>
-
-      <p class="notice">
-        A parent or guardian should complete this registration and review
-        the information before submission. This is currently a demonstration,
-        not a secure account registration service.
-      </p>
-
-      <button class="primary-btn" type="submit">
-        Continue to Dashboard →
-      </button>
-    </form>
-
-    <button class="back-btn" onclick="showScreen('home')">← Back to Home</button>
-  </div>
+ <div class="form-card">
+  <h2>Student Registration 🎒</h2><p class="intro">Let's begin your learning journey!</p>
+  <form id="studentForm" onsubmit="registerStudents(event)">
+   <label>Parent / Guardian Name</label><input id="parentName" type="text" placeholder="Enter parent name" required>
+   <label>Parent / Guardian Mobile Number</label><input id="parentMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+   <label>Number of Students</label>
+   <select id="studentCount" onchange="renderChildForms()"><option value="1">1 Student</option><option value="2">2 Students</option><option value="3">3 Students</option></select>
+   <h3 class="section-title">Student Details</h3><div id="childForms"></div>
+   <p class="notice">Demo only: please do not enter real personal information. Secure registration will need a protected backend and parent consent.</p>
+   <button class="primary-btn" type="submit">Continue to Dashboard →</button>
+  </form>
+  <button class="back-btn" onclick="showScreen('roles')">← Back</button>
+ </div>
 </section>
 
-
-<!-- TEACHER REGISTRATION -->
 <section id="teacher" class="screen">
-  <div class="form-card">
-    <h2>Teacher Registration 👩‍🏫</h2>
-    <p class="intro">Let's make teaching smarter!</p>
-
-    <form onsubmit="registerTeacher(event)">
-      <label>Teacher Full Name</label>
-      <input type="text" placeholder="Enter your full name" required>
-
-      <label>Mobile Number</label>
-      <input type="tel" inputmode="numeric" pattern="[0-9]{10}"
-        maxlength="10" placeholder="10-digit mobile number" required>
-
-      <label>Email Address</label>
-      <input type="email" placeholder="Enter email address" required>
-
-      <label>School Name</label>
-      <input type="text" placeholder="Enter school name">
-
-      <label>Teaching Classes</label>
-      <select required>
-        <option value="">Select classes</option>
-        <option>Class 1–2</option>
-        <option>Class 3–5</option>
-        <option>Class 6–8</option>
-        <option>Multiple Classes</option>
-      </select>
-
-      <label>Teaching Subject</label>
-      <input type="text" placeholder="e.g. Mathematics, Science" required>
-
-      <button class="primary-btn" type="submit">Continue as Teacher →</button>
-    </form>
-
-    <button class="back-btn" onclick="showScreen('home')">← Back to Home</button>
-  </div>
+ <div class="form-card"><h2>Teacher Registration 👩‍🏫</h2><p class="intro">Let's make teaching smarter!</p>
+ <form onsubmit="registerTeacher(event)">
+  <label>Teacher Full Name</label><input type="text" placeholder="Enter your full name" required>
+  <label>Mobile Number</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+  <label>Email Address</label><input type="email" placeholder="Enter email address" required>
+  <label>School Name</label><input type="text" placeholder="Enter school name">
+  <label>Teaching Classes</label><select required><option value="">Select classes</option><option>Class 1–2</option><option>Class 3–5</option><option>Class 6–8</option><option>Multiple Classes</option></select>
+  <label>Teaching Subject</label><input type="text" placeholder="e.g. Mathematics, Science" required>
+  <button class="primary-btn" type="submit">Continue as Teacher →</button>
+ </form><button class="back-btn" onclick="showScreen('roles')">← Back</button></div>
 </section>
 
-
-<!-- STUDENT DASHBOARD -->
 <section id="dashboard" class="screen">
-
-  <div class="dashboard-top">
-    <p class="small">YOUR NEXT GURU</p>
-    <h2>Student Dashboard 🎓</h2>
-    <p>Your personal learning space starts here.</p>
-  </div>
-
-  <div class="profile-section">
-    <h3>Choose Student Profile</h3>
-    <div id="profileList" class="profile-list"></div>
-  </div>
-
-  <div class="student-info">
-    <p>WELCOME BACK</p>
-    <h3 id="activeStudentName">Student Name</h3>
-    <p id="activeStudentClass">Class information</p>
-    <p id="activeStudentBoard">Board information</p>
-  </div>
-
-  <h3 class="section-title">Your Learning Space</h3>
-
-  <div class="feature-grid">
-    <button class="feature" onclick="openFeature('AARAV AI')">
-      <span class="feature-icon">🤖</span>
-      <strong>AARAV AI</strong>
-      <small>Your personal AI teacher</small>
-    </button>
-
-    <button class="feature" onclick="openFeature('My Learning')">
-      <span class="feature-icon">📚</span>
-      <strong>My Learning</strong>
-      <small>Lessons, subjects and books</small>
-    </button>
-
-    <button class="feature" onclick="openFeature('Explore & Learn')">
-      <span class="feature-icon">🌍</span>
-      <strong>Explore & Learn</strong>
-      <small>Discover something new</small>
-    </button>
-
-    <button class="feature" onclick="openFeature('My Progress')">
-      <span class="feature-icon">📈</span>
-      <strong>My Progress</strong>
-      <small>Track your learning journey</small>
-    </button>
-  </div>
-
-  <button class="back-btn" onclick="showScreen('home')">← Back to Home</button>
-  <p class="footer">Your Learning Journey Starts Here ✨</p>
+ <div class="dashboard-top"><small>YOUR NEXT GURU</small><h2>Student Dashboard 🎓</h2><p id="greeting">Welcome to your learning space!</p></div>
+ <div class="profile-section"><h3>Choose Student Profile</h3><div id="profileList" class="profile-list"></div></div>
+ <div class="student-info"><small>WELCOME BACK</small><h3 id="activeStudentName">Student Name</h3><p id="activeStudentClass">Class information</p><p id="activeStudentBoard">Board information</p></div>
+ <h3 class="section-title">Choose Your Journey</h3>
+ <div class="big-grid">
+  <button class="big-card study-card" onclick="showScreen('study')"><span class="emoji">📚</span><strong>STUDY</strong><small>Learn • Practice • Revise</small></button>
+  <button class="big-card skill-card" onclick="showScreen('skills')"><span class="emoji">🚀</span><strong>SKILL & EXPLORATION</strong><small>Create • Discover • Explore</small></button>
+ </div>
+ <button class="aarav-card" onclick="showScreen('aarav')"><span class="robot-mini">🤖</span><div><strong>AARAV AI</strong><small>Your personal AI learning companion</small></div><b>→</b></button>
+ <h3 class="section-title">Your Learning Space</h3>
+ <div class="feature-grid">
+  <button class="feature" onclick="showScreen('progress')"><span>📈</span><strong>My Progress</strong><small>Track your learning journey</small></button>
+  <button class="feature" onclick="showScreen('notifications')"><span>🔔</span><strong>Notifications</strong><small>Learning updates</small></button>
+ </div>
+ <button class="back-btn" onclick="showScreen('settings')">⚙️ Settings & Profile</button>
 </section>
 
+<section id="study" class="screen">
+ <div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>📚 Study</strong></div>
+ <h2 class="heading">School Learning</h2><p class="sub">Learn better, one step at a time.</p>
+ <div class="feature-grid">
+  <button class="feature" onclick="openFeature('My Class & Subjects')"><span>📘</span><strong>My Class & Subjects</strong></button>
+  <button class="feature" onclick="openFeature('Digital Library')"><span>📖</span><strong>Digital Library</strong></button>
+  <button class="feature" onclick="openFeature('My Chapters')"><span>🗂️</span><strong>My Chapters</strong></button>
+  <button class="feature" onclick="openFeature('Homework')"><span>✍️</span><strong>Homework</strong></button>
+  <button class="feature" onclick="openFeature('Practice & Revision')"><span>🎯</span><strong>Practice & Revision</strong></button>
+  <button class="feature" onclick="openFeature('Weekly Tests')"><span>🏆</span><strong>Weekly Tests</strong></button>
+  <button class="feature" onclick="openFeature('Exam Preparation')"><span>📝</span><strong>Exam Preparation</strong></button>
+  <button class="feature" onclick="showScreen('schedule')"><span>🗓️</span><strong>Learning Schedule</strong></button>
+ </div>
+</section>
 
-<!-- FEATURE DEMO MESSAGE -->
+<section id="skills" class="screen">
+ <div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>🚀 Skill & Exploration</strong></div>
+ <h2 class="heading">Discover what you love!</h2><p class="sub">Build skills through fun learning.</p>
+ <div class="feature-grid">
+  <button class="feature" onclick="openFeature('Coding & Technology')"><span>💻</span><strong>Coding & Technology</strong></button>
+  <button class="feature" onclick="openFeature('Art & Drawing')"><span>🎨</span><strong>Art & Drawing</strong></button>
+  <button class="feature" onclick="openFeature('Science Explorer')"><span>🔬</span><strong>Science Explorer</strong></button>
+  <button class="feature" onclick="openFeature('Spoken English')"><span>🗣️</span><strong>Spoken English</strong></button>
+  <button class="feature" onclick="openFeature('Music & Rhythm')"><span>🎵</span><strong>Music & Rhythm</strong></button>
+  <button class="feature" onclick="openFeature('Creative Studio')"><span>🎬</span><strong>Creative Studio</strong></button>
+  <button class="feature" onclick="openFeature('Explore the World')"><span>🌍</span><strong>Explore the World</strong></button>
+  <button class="feature" onclick="openFeature('Practical Learning Lab')"><span>🧪</span><strong>Practical Learning Lab</strong></button>
+ </div>
+</section>
+
+<section id="aarav" class="screen">
+ <div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>🤖 AARAV AI</strong><button class="back" onclick="showScreen('history')">History</button></div>
+ <div class="glass chat" id="chat"><div class="bubble">Hello! 👋 I am AARAV AI. What would you like to learn today?</div><p class="notice">Try a question:</p><button class="secondary" onclick="suggest('Explain fractions simply')">💡 Explain fractions simply</button><button class="secondary" onclick="suggest('Help me understand science')">🔬 Help me understand science</button><button class="secondary" onclick="suggest('Let us practise English')">🗣️ Practise English</button></div>
+ <div class="glass composer"><button class="round" onclick="openFeature('Photo and file attachment')">＋</button><input id="messageInput" placeholder="Ask AARAV AI..."><button class="round" onclick="voiceDemo()">🎙</button><button class="round" onclick="sendMessage()">➤</button></div>
+ <p class="notice">Demo interface: live AI answers, voice and file understanding need secure AI services and backend integration.</p>
+</section>
+
+<section id="history" class="screen"><div class="top"><button class="back" onclick="showScreen('aarav')">← Chat</button><strong>Chat History</strong></div><div class="glass panel"><p class="notice">Your saved conversations will appear here after secure chat storage is connected.</p><button class="primary-btn" onclick="newChat()">＋ New Chat</button></div></section>
+
+<section id="teacherDash" class="screen">
+ <div class="dashboard-top"><small>YOUR NEXT GURU</small><h2>AI Teacher Dashboard 👩‍🏫</h2><p>Tools designed to support teachers.</p></div>
+ <h3 class="section-title">Teaching Tools</h3><div class="feature-grid">
+  <button class="feature" onclick="openFeature('AI Question Maker')"><span>❓</span><strong>AI Question Maker</strong></button>
+  <button class="feature" onclick="openFeature('AI Test Maker')"><span>📝</span><strong>AI Test Maker</strong></button>
+  <button class="feature" onclick="openFeature('AI Copy Checking')"><span>✅</span><strong>AI Copy Checking</strong></button>
+  <button class="feature" onclick="openFeature('Worksheet Maker')"><span>📄</span><strong>Worksheet Maker</strong></button>
+  <button class="feature" onclick="openFeature('Presentation Maker')"><span>📊</span><strong>Presentation Maker</strong></button>
+  <button class="feature" onclick="openFeature('Lesson Planner')"><span>🗓️</span><strong>Lesson Planner</strong></button>
+  <button class="feature" onclick="openFeature('Result Analyzer')"><span>📈</span><strong>Result Analyzer</strong></button>
+  <button class="feature" onclick="openFeature('Teaching Assistant')"><span>🤝</span><strong>Teaching Assistant</strong></button>
+ </div><button class="back-btn" onclick="showScreen('settings')">⚙️ Settings</button>
+</section>
+
+<section id="parent" class="screen">
+ <div class="top"><button class="back" onclick="showScreen('roles')">← Back</button><strong>Parent Dashboard</strong></div>
+ <div class="dashboard-top"><small>FAMILY LEARNING SPACE</small><h2>Welcome, Parent 👨‍👩‍👧</h2><p>Support your child's learning journey.</p></div>
+ <button class="listitem" onclick="openFeature('Child Progress')"><span class="li-icon">📈</span><div><b>Child Progress</b><small>Learning overview</small></div>›</button>
+ <button class="listitem" onclick="openFeature('Weekly Reports')"><span class="li-icon">📋</span><div><b>Weekly Reports</b><small>Progress summaries</small></div>›</button>
+ <button class="listitem" onclick="showScreen('schedule')"><span class="li-icon">🗓️</span><div><b>Study Schedule</b><small>Learning routine</small></div>›</button>
+ <button class="listitem" onclick="showScreen('settings')"><span class="li-icon">🛡️</span><div><b>Privacy & Safety</b><small>Parent controls</small></div>›</button>
+</section>
+
+<section id="progress" class="screen"><div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>My Progress</strong></div><div class="glass panel"><h2>📈 Learning Journey</h2><p class="notice">Your learning progress and reports will appear here after learning activities are
+ connected.</p><div class="progress"><i></i></div><p class="notice">Progress tracking preview</p></div></section>
+
+<section id="schedule" class="screen">
+<div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>Learning Schedule</strong></div>
+<div class="glass panel"><h2>🗓️ My Schedule</h2><p class="notice">A flexible learning plan with time for breaks will appear here.</p><button class="primary-btn" onclick="openFeature('Create Learning Schedule')">Create Schedule</button></div>
+</section>
+
+<section id="notifications" class="screen">
+<div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>Notifications</strong></div>
+<div class="glass panel">🔔 No new notifications in this demo.</div>
+</section>
+
+<section id="settings" class="screen">
+<div class="top"><button class="back" onclick="showScreen('dashboard')">← Home</button><strong>Settings & Profile</strong></div>
+<div class="glass panel"><h2>⚙️ Settings</h2><p class="notice">Manage your app preferences.</p></div>
+<button class="listitem" onclick="openFeature('Edit Profile')">👤 <div><b>Edit Profile</b><small>Profile information</small></div>›</button>
+<button class="listitem" onclick="openFeature('Language Settings')">🌐 <div><b>Language</b><small>Choose your language</small></div>›</button>
+<button class="listitem" onclick="openFeature('Appearance Settings')">🎨 <div><b>Appearance</b><small>Visual preferences</small></div>›</button>
+<button class="listitem" onclick="openFeature('Privacy & Safety')">🛡️ <div><b>Privacy & Safety</b><small>Privacy controls</small></div>›</button>
+<button class="listitem" onclick="openFeature('Help & Support')">❔ <div><b>Help & Support</b><small>Get help</small></div>›</button>
+<button class="primary-btn" onclick="showScreen('home')">Exit Demo</button>
+</section>
+
 <section id="message" class="screen">
-  <div class="form-card" style="text-align:center;">
-    <div class="message-icon">✨</div>
-    <h2 id="messageTitle">Coming Soon!</h2>
-    <p class="intro" id="messageText" style="margin-top:14px;line-height:1.6"></p>
-
-    <button class="primary-btn" onclick="showScreen('dashboard')">
-      Back to Dashboard
-    </button>
-  </div>
+<div class="form-card" style="text-align:center">
+<div style="font-size:42px;margin-bottom:12px">✨</div>
+<h2 id="messageTitle">Coming Soon</h2>
+<p class="intro" id="messageText" style="margin-top:14px;line-height:1.6"></p>
+<button class="primary-btn" onclick="showScreen(lastScreen)">Back</button>
+</div>
 </section>
 
 </main>
 
+<nav class="bottom" id="bottomNav">
+<button class="navbtn" data-screen="dashboard" onclick="showScreen('dashboard')"><span>🏠</span>Home</button>
+<button class="navbtn" data-screen="study" onclick="showScreen('study')"><span>📚</span>Study</button>
+<button class="navbtn" data-screen="aarav" onclick="showScreen('aarav')"><span>🤖</span>AARAV</button>
+<button class="navbtn" data-screen="progress" onclick="showScreen('progress')"><span>📈</span>Progress</button>
+<button class="navbtn" data-screen="settings" onclick="showScreen('settings')"><span>☰</span>More</button>
+</nav>
+
 <script>
+const childForms=document.getElementById('childForms');
+let students=[],activeStudent=0,lastScreen='dashboard';
 
-// Screen navigation
-function showScreen(screenId){
-  document.querySelectorAll('.screen').forEach(screen=>{
-    screen.classList.remove('active');
-  });
-
-  document.getElementById(screenId).classList.add('active');
-  window.scrollTo(0,0);
+function showScreen(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+const target=document.getElementById(id);
+if(target)target.classList.add('active');
+const mainScreens=['dashboard','study','skills','aarav','history','progress','schedule','notifications','settings'];
+document.getElementById('bottomNav').classList.toggle('show',mainScreens.includes(id));
+document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.screen===id||(id==='history'&&b.dataset.screen==='aarav')));
+window.scrollTo(0,0);
 }
-
-
-// Student registration form fields
-const childForms = document.getElementById('childForms');
 
 function renderChildForms(){
-  const count = Number(document.getElementById('studentCount').value);
-
-  childForms.innerHTML = '';
-
-  for(let i=1;i<=count;i++){
-    const card = document.createElement('div');
-    card.className = 'child-form';
-
-    card.innerHTML = `
-      <h3>Student ${i}</h3>
-
-      <label>Student Full Name</label>
-      <input type="text" id="childName${i}"
-        placeholder="Enter student name" required>
-
-      <label>Date of Birth</label>
-      <input type="text" id="childDob${i}"
-        placeholder="DD / MM / YYYY"
-        inputmode="numeric"
-        maxlength="10"
-        pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
-        title="Enter date as DD/MM/YYYY" required>
-
-      <label>Select Class</label>
-      <select id="childClass${i}" required>
-        <option value="">Choose your class</option>
-        <option>Class 1</option>
-        <option>Class 2</option>
-        <option>Class 3</option>
-        <option>Class 4</option>
-        <option>Class 5</option>
-        <option>Class 6</option>
-        <option>Class 7</option>
-        <option>Class 8</option>
-      </select>
-
-      <label>Select Board</label>
-      <select id="childBoard${i}" required>
-        <option value="">Choose your board</option>
-        <option>NCERT</option>
-        <option>CBSE</option>
-        <option>UP Board</option>
-      </select>
-    `;
-
-    childForms.appendChild(card);
-  }
+const count=Number(document.getElementById('studentCount').value);
+childForms.innerHTML='';
+for(let i=1;i<=count;i++){
+const card=document.createElement('div');
+card.className='child-form';
+card.innerHTML=`
+<h3>Student ${i}</h3>
+<label>Student Full Name</label>
+<input type="text" id="childName${i}" placeholder="Enter student name" required>
+<label>Date of Birth</label>
+<input type="text" id="childDob${i}" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" required>
+<label>Select Class</label>
+<select id="childClass${i}" required>
+<option value="">Choose your class</option>
+${Array.from({length:8},(_,n)=>`<option>Class ${n+1}</option>`).join('')}
+</select>
+<label>Select Board</label>
+<select id="childBoard${i}" required>
+<option value="">Choose your board</option>
+<option>NCERT</option><option>CBSE</option><option>UP Board</option>
+</select>`;
+childForms.appendChild(card);
+}
 }
 
-
-// Automatically insert slashes into DOB
-document.addEventListener('input',function(event){
-  if(event.target.id.startsWith('childDob')){
-    let value = event.target.value.replace(/\D/g,'').slice(0,8);
-
-    if(value.length>4){
-      value=value.slice(0,2)+'/'+value.slice(2,4)+'/'+value.slice(4);
-    }
-    else if(value.length>2){
-      value=value.slice(0,2)+'/'+value.slice(2);
-    }
-
-    event.target.value=value;
-  }
+document.addEventListener('input',e=>{
+if(e.target.id&&e.target.id.startsWith('childDob')){
+let v=e.target.value.replace(/\D/g,'').slice(0,8);
+if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);
+else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
+e.target.value=v;
+}
 });
 
-
-// Check that DOB is a real calendar date
-function validDOB(value){
-  if(!/^\d{2}\/\d{2}\/\d{4}$/.test(value)) return false;
-
-  const parts=value.split('/');
-  const day=Number(parts[0]);
-  const month=Number(parts[1]);
-  const year=Number(parts[2]);
-
-  const date=new Date(year,month-1,day);
-
-  return date.getFullYear()===year &&
-         date.getMonth()===month-1 &&
-         date.getDate()===day;
+function validDOB(v){
+if(!/^\d{2}\/\d{2}\/\d{4}$/.test(v))return false;
+const [d,m,y]=v.split('/').map(Number);
+const date=new Date(y,m-1,d);
+const today=new Date();
+return date.getDate()===d&&date.getMonth()===m-1&&date.getFullYear()===y&&date<=today;
 }
 
-
-// Demo-only student data in page memory
-let students=[];
-let activeStudent=0;
-
-
-// Register students and open dashboard
-function registerStudents(event){
-  event.preventDefault();
-
-  const parentName=document.getElementById('parentName').value.trim();
-  const parentMobile=document.getElementById('parentMobile').value.trim();
-  const count=Number(document.getElementById('studentCount').value);
-
-  if(!parentName || !/^[0-9]{10}$/.test(parentMobile)){
-    alert('Please check the parent or guardian details.');
-    return;
-  }
-
-  const newStudents=[];
-
-  for(let i=1;i<=count;i++){
-    const name=document.getElementById('childName'+i).value.trim();
-    const dob=document.getElementById('childDob'+i).value;
-    const studentClass=document.getElementById('childClass'+i).value;
-    const board=document.getElementById('childBoard'+i).value;
-
-    if(!validDOB(dob)){
-      alert('Please enter a valid date of birth for Student '+i+'.');
-      return;
-    }
-
-    newStudents.push({
-      name:name,
-      dob:dob,
-      studentClass:studentClass,
-      board:board
-    });
-  }
-
-  students=newStudents;
-  activeStudent=0;
-
-  renderDashboard();
-  showScreen('dashboard');
+function registerStudents(e){
+e.preventDefault();
+const parent=document.getElementById('parentName').value.trim();
+const mobile=document.getElementById('parentMobile').value.trim();
+if(!parent||!/^[0-9]{10}$/.test(mobile)){
+alert('Please check parent or guardian details.');
+return;
+}
+const count=Number(document.getElementById('studentCount').value);
+const list=[];
+for(let i=1;i<=count;i++){
+const name=document.getElementById('childName'+i).value.trim();
+const dob=document.getElementById('childDob'+i).value;
+const studentClass=document.getElementById('childClass'+i).value;
+const board=document.getElementById('childBoard'+i).value;
+if(!name||!validDOB(dob)||!studentClass||!board){
+alert('Please check all details for Student '+i+'.');
+return;
+}
+list.push({name,dob,studentClass,board});
+}
+students=list;
+activeStudent=0;
+renderDashboard();
+showScreen('dashboard');
 }
 
-
-// Render profiles and selected student's dashboard
 function renderDashboard(){
-
-  const profileList=document.getElementById('profileList');
-  profileList.innerHTML='';
-
-  students.forEach((student,index)=>{
-
-    const button=document.createElement('button');
-    button.className='profile'+(index===activeStudent?' selected':'');
-
-    const avatar=document.createElement('div');
-    avatar.className='profile-avatar';
-    avatar.textContent='🎒';
-
-    const name=document.createElement('strong');
-    name.textContent=student.name;
-
-    const className=document.createElement('small');
-    className.textContent=student.studentClass;
-
-    button.appendChild(avatar);
-    button.appendChild(name);
-    button.appendChild(className);
-
-    button.addEventListener('click',function(){
-      activeStudent=index;
-      renderDashboard();
-    });
-
-    profileList.appendChild(button);
-  });
-
-  const current=students[activeStudent];
-
-  if(current){
-    document.getElementById('activeStudentName').textContent=current.name;
-    document.getElementById('activeStudentClass').textContent=current.studentClass;
-    document.getElementById('activeStudentBoard').textContent=current.board;
-  }
+const list=document.getElementById('profileList');
+list.innerHTML='';
+students.forEach((s,i)=>{
+const b=document.createElement('button');
+b.className='profile'+(i===activeStudent?' selected':'');
+b.innerHTML='<div class="profile-avatar">🎒</div>';
+const strong=document.createElement('strong');
+strong.textContent=s.name;
+const small=document.createElement('small');
+small.textContent=s.studentClass;
+b.append(strong,small);
+b.onclick=()=>{activeStudent=i;renderDashboard()};
+list.appendChild(b);
+});
+const s=students[activeStudent];
+if(s){
+document.getElementById('activeStudentName').textContent=s.name;
+document.getElementById('activeStudentClass').textContent=s.studentClass;
+document.getElementById('activeStudentBoard').textContent=s.board;
+document.getElementById('greeting').textContent='Welcome, '+s.name+'! Your learning adventure starts here.';
+}
 }
 
-
-// Feature placeholders
-function openFeature(featureName){
-
-  document.getElementById('messageTitle').textContent=featureName;
-
-  if(featureName==='AARAV AI'){
-    document.getElementById('messageText').textContent=
-      'AARAV AI will become your personal AI teacher. Its chat, voice and learning features will be connected in a future development step.';
-  }
-  else{
-    document.getElementById('messageText').textContent=
-      featureName+' is part of the Your Next Guru learning experience. This screen will be developed in a future step.';
-  }
-
-  showScreen('message');
+function registerTeacher(e){
+e.preventDefault();
+showScreen('teacherDash');
 }
 
-
-// Teacher demo registration
-function registerTeacher(event){
-  event.preventDefault();
-
-  document.getElementById('messageTitle').textContent=
-    'Teacher Form Completed!';
-
-  document.getElementById('messageText').textContent=
-    'Your teacher form has been checked in this demo. Secure account registration and teacher dashboard will be developed later.';
-
-  showScreen('message');
+function openFeature(name){
+lastScreen=document.querySelector('.screen.active')?.id||'dashboard';
+document.getElementById('messageTitle').textContent=name;
+document.getElementById('messageText').textContent=name+' is included in the Your Next Guru interface plan. Its working tools and services will be connected in a later development stage.';
+showScreen('message');
 }
 
+function suggest(text){
+document.getElementById('messageInput').value=text;
+sendMessage();
+}
 
-// Create the first student form
+function sendMessage(){
+const input=document.getElementById('messageInput');
+const text=input.value.trim();
+if(!text)return;
+const chat=document.getElementById('chat');
+const mine=document.createElement('div');
+mine.className='bubble me';
+mine.textContent=text;
+chat.appendChild(mine);
+const reply=document.createElement('div');
+reply.className='bubble';
+reply.textContent='Thanks for your question! The live AARAV AI service will be connected in a later stage. This is currently the chat interface preview.';
+chat.appendChild(reply);
+input.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+
+function voiceDemo(){
+alert('Voice input will be connected after microphone permissions and speech services are implemented.');
+}
+
+function newChat(){
+document.getElementById('chat').innerHTML='<div class="bubble">Hello! 👋 I am AARAV AI. What would you like to learn today?</div>';
+showScreen('aarav');
+}
+
 renderChildForms();
-
 </script>
-
 </body>
 </html>
